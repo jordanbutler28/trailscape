@@ -1,35 +1,64 @@
 import React, { Component } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { View, Text, Image, StyleSheet, useWindowDimensions, TextInput } from 'react-native';
+import brandImage from '../assets/placeholderBrandImage.jpg'
 import { Link } from 'expo-router'
 
 const Register = () => {
+    const { height } = useWindowDimensions();
+
     return (
-      <View style={styles.container}>
-        <Text style={styles.title}> Register Here </Text>
+        <View style={styles.container}>
+            <Image
+                source={brandImage}
+                style={{
+                    alignSelf: 'stretch',
+                    width: '100%',
+                    height: '60%',
+                }}
+            />
 
-        <Link href="/" style={styles.button}>Home</Link>
+            <Text style={styles.title}>Register</Text>
 
-      </View>
-    )
-  }
+            <TextInput
+                style={styles.input}
+                placeholder="username"
+            >
+            </TextInput>
+            <TextInput
+                style={styles.input}
+                placeholder="email"
+            >
+            </TextInput>
+            <TextInput
+                style={styles.input}
+                placeholder="password"
+            >
+            </TextInput>
 
-export default Register
+        </View>
+    );
+};
+
+export default Register;
 
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        alignItems: 'center',
-        justifyContent: 'center'
+        justifyContent: 'flex-start',
+        alignItems: 'center'
     },
     title: {
         fontWeight: 'bold',
         fontSize: 18,
-        marginBottom: 5
+        marginTop: 15,
+        marginBottom: 5,
+        textAlign: 'center',
     },
-    button: {
-        backgroundColor: '#b4ee99',
-        padding: 15,
-        borderRadius: 5,
+    input: {
+        height: 40,
+        width: 300,
         margin: 10,
-    }
-})
+        borderWidth: 1,
+        padding: 10,
+    },
+});

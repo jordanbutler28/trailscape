@@ -27,9 +27,11 @@ const styles = StyleSheet.create({
         marginBottom: 5
     },
     button: {
-        backgroundColor: '#b4ee99',
+        textAlign: 'center',
+        backgroundColor: '#c3e07f',
         padding: 15,
         borderRadius: 5,
         margin: 10,
+        width: 190
     }
 })
