@@ -10,6 +10,7 @@ const RootLayout = () => {
         }}>
             <Stack.Screen name="index" options={{title: 'Trailscape'}}></Stack.Screen>
             <Stack.Screen name="register" options={{title: 'Register', headerShown: false}}></Stack.Screen>
+            <Stack.Screen name="login" options={{title: 'Welcome Back'}}></Stack.Screen>
         </Stack>
     )
   }

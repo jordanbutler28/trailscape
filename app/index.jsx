@@ -7,7 +7,8 @@ const Home = () => {
       <View style={styles.container}>
         <Text style={styles.title}> Welcome to Trailscape </Text>
 
-        <Link href="/register" style={styles.button}>Register</Link>
+        <Link href="/register" style={styles.button}>Sign-up with Email</Link>
+        <Link href="/login" style={styles.button}>Login</Link>
 
       </View>
     )
