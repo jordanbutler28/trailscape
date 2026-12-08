@@ -1,5 +1,6 @@
 {
   "expo": {
+    "scheme": "trailscape",
     "name": "trailscape",
     "slug": "trailscape",
     "version": "1.0.0",
@@ -22,7 +23,8 @@
     },
     "plugins": [
       "expo-status-bar",
-      "expo-sqlite"
+      "expo-sqlite",
+      "expo-router"
     ]
   }
 }
