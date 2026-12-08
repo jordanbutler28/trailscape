@@ -1,0 +1,37 @@
+import React, { Component } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { Link } from 'expo-router'
+
+const Home = () => {
+    return (
+      <View style={styles.container}>
+        <Text style={styles.title}> Welcome to Trailscape </Text>
+
+        <Link href="/register" style={styles.button}>Register</Link>
+
+      </View>
+    )
+}
+
+export default Home
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center'
+    },
+    title: {
+        fontWeight: 'bold',
+        fontSize: 18,
+        marginBottom: 5
+    },
+    button: {
+        textAlign: 'center',
+        backgroundColor: '#c3e07f',
+        padding: 15,
+        borderRadius: 5,
+        margin: 10,
+        width: 190
+    }
+})
