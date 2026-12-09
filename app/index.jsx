@@ -2,7 +2,7 @@ import React, { Component } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { Link } from 'expo-router'
 
-const Home = () => {
+const Testing = () => {
     return (
       <View style={styles.container}>
         <Text style={styles.title}> Welcome to Trailscape </Text>
@@ -14,7 +14,7 @@ const Home = () => {
     )
 }
 
-export default Home
+export default Testing
 
 const styles = StyleSheet.create({
     container: {
