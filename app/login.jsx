@@ -1,9 +1,19 @@
-import React, { Component } from 'react'
-import { View, Text, Image, StyleSheet, useWindowDimensions, TextInput } from 'react-native';
-import brandImage from '../assets/placeholderBrandImage.jpg'
-import { Link } from 'expo-router'
+import { useState } from 'react'
+import { View, Text, StyleSheet, TextInput, Pressable, Alert } from 'react-native';
+import { supabase } from '@/lib/supabase.ts'
 
 const Login = () => {
+
+    const [email, setEmail] = useState('')
+    const [password, setPassword] = useState('')
+    const [loading, setLoading] = useState(false)
+
+    async function handleLogin() {
+        setLoading(true)
+        const { error } = await supabase.auth.signInWithPassword({ email, password })
+        setLoading(false)
+        if (error) Alert.alert('Login failed', error.message)
+    }
 
     return (
         <View style={styles.container}>
@@ -12,16 +22,25 @@ const Login = () => {
 
             <TextInput
                 style={styles.input}
-                placeholder="username or email"
+                placeholder="email"
+                value={email}
+                onChangeText={setEmail}
+                autoCapitalize="none"
+                keyboardType="email-address"
             >
             </TextInput>
             <TextInput
                 style={styles.input}
                 placeholder="password"
+                value={password}
+                onChangeText={setPassword}
+                autoCapitalize="none"
             >
             </TextInput>
 
-            <Link href="/" style={styles.button}>Continue</Link>
+            <Pressable style={styles.button} onPress={handleLogin} disabled={loading}>
+                <Text style={styles.buttonText}>{loading ? 'Logging in...' : 'Continue'}</Text>
+            </Pressable>
 
         </View>
     );
@@ -56,5 +75,8 @@ const styles = StyleSheet.create({
         borderRadius: 5,
         margin: 10,
         width: 190
-    }
+    },
+    buttonText: { 
+        textAlign: 'center' 
+    },
 });

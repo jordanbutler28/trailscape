@@ -10,12 +10,12 @@ const RootNavigator = () => {
     return (
         <Stack screenOptions={{
             headerStyle: { backgroundColor: '#c3e07f' },
-            headerTintColour: '#333'
+            headerTintColor: '#333'
         }}>
-            <Stack.Protected Guard={isLoggedIn}>
+            <Stack.Protected guard={isLoggedIn}>
                 <Stack.Screen name="home" options={{ title: 'Trailscape' }}></Stack.Screen>
             </Stack.Protected>
-            <Stack.Protected Guard={!isLoggedIn}>
+            <Stack.Protected guard={!isLoggedIn}>
                 <Stack.Screen name="index" options={{ title: 'Trailscape' }}></Stack.Screen>
                 <Stack.Screen name="register" options={{ title: 'Register', headerShown: false }}></Stack.Screen>
                 <Stack.Screen name="login" options={{ title: 'Welcome Back' }}></Stack.Screen>

@@ -1,12 +1,13 @@
-import React, { Component } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
-import { Link } from 'expo-router'
+import { View, Text, StyleSheet } from 'react-native'
+import { useAuthContext } from '@/hooks/use-auth-context'
+import SignOutButton from '@/components/sign-out-button'
 
 const Home = () => {
+    const { claims, profile } = useAuthContext()
     return (
         <View style={styles.container}>
-            <Text style={styles.title}> Welcome to Trailscape User</Text>
-
+            <Text style={styles.title}> Welcome to Trailscape User!</Text>
+        <SignOutButton />
         </View>
     )
 }
@@ -24,12 +25,4 @@ const styles = StyleSheet.create({
         fontSize: 18,
         marginBottom: 5
     },
-    button: {
-        textAlign: 'center',
-        backgroundColor: '#c3e07f',
-        padding: 15,
-        borderRadius: 5,
-        margin: 10,
-        width: 190
-    }
 })
